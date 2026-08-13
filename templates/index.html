@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MEP and electrical engineering vacancies in Tbilisi and across Georgia.">
+  <title>Tbilisi MEP Electrical Jobs</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="Tbilisi MEP Electrical Jobs home">
+        <span class="brand-mark" aria-hidden="true">⚡</span>
+        <span>TBILISI <b>MEP</b></span>
+      </a>
+      <span class="nav-note"><span class="live-dot"></span> Monitoring Georgian job boards</span>
+    </nav>
+    <div class="hero-grid shell">
+      <div class="hero-copy">
+        <p class="eyebrow">BUILT FOR ELECTRICAL ENGINEERS</p>
+        <h1>Find the work<br><em>that powers Georgia.</em></h1>
+        <p class="lede">One focused feed for MEP, electrical design, power, commissioning, and solar engineering opportunities.</p>
+        <form class="hero-search" method="get" aria-label="Search jobs">
+          <span aria-hidden="true">⌕</span>
+          <input name="q" value="{{ filters.q }}" placeholder="Search title, company, or skill" aria-label="Search title, company, or skill">
+          <input type="hidden" name="location" value="{{ filters.location }}">
+          <button type="submit">Search jobs</button>
+        </form>
+      </div>
+      <aside class="pulse-card" aria-label="Jobs summary">
+        <div class="pulse-top"><span>JOB MARKET PULSE</span><span class="signal">● LIVE</span></div>
+        <div class="pulse-number">{{ total }}</div>
+        <p>relevant opportunities tracked</p>
+        <div class="metric-row">
+          <div><strong>{{ new_count }}</strong><span>New today</span></div>
+          <div><strong>{{ states|selectattr('enabled')|list|length }}</strong><span>Live sources</span></div>
+        </div>
+        <p class="updated">Last scan: {% if run and run.finished_at %}{{ run.finished_at.strftime('%d %b, %H:%M') }}{% else %}Not run yet{% endif %}</p>
+      </aside>
+    </div>
+  </header>
+
+  <main class="shell main-layout">
+    <aside class="filters" id="filters">
+      <div class="filter-heading"><h2>Refine results</h2><a href="/">Reset</a></div>
+      <form method="get" id="filter-form">
+        <label>Category
+          <select name="category">
+            <option value="">All electrical categories</option>
+            {% for item in categories %}<option value="{{ item }}" {% if filters.category == item %}selected{% endif %}>{{ item }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Location
+          <select name="location">
+            <option value="Tbilisi" {% if filters.location == 'Tbilisi' %}selected{% endif %}>Tbilisi + remote</option>
+            <option value="All Georgia" {% if filters.location == 'All Georgia' %}selected{% endif %}>All Georgia</option>
+            <option value="Remote" {% if filters.location == 'Remote' %}selected{% endif %}>Remote</option>
+          </select>
+        </label>
+        <label>Date published
+          <select name="days">
+            <option value="1" {% if filters.days == 1 %}selected{% endif %}>Today</option>
+            <option value="3" {% if filters.days == 3 %}selected{% endif %}>Last 3 days</option>
+            <option value="7" {% if filters.days == 7 %}selected{% endif %}>Last week</option>
+            <option value="14" {% if filters.days == 14 %}selected{% endif %}>Last 2 weeks</option>
+            <option value="28" {% if filters.days == 28 %}selected{% endif %}>Last 4 weeks</option>
+            <option value="0" {% if filters.days == 0 %}selected{% endif %}>Any date</option>
+          </select>
+        </label>
+        <label>Source
+          <select name="source">
+            <option value="">All sources</option>
+            {% for state in states %}{% if state.enabled %}<option value="{{ state.source_name }}" {% if filters.source == state.source_name %}selected{% endif %}>{{ state.source_name }}</option>{% endif %}{% endfor %}
+          </select>
+        </label>
+        <label>Company
+          <select name="company"><option value="">All companies</option>{% for item in companies %}<option value="{{ item }}" {% if filters.company == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select>
+        </label>
+        <label>Status
+          <select name="status">
+            <option value="active" {% if filters.status == 'active' %}selected{% endif %}>Active</option>
+            <option value="expired" {% if filters.status == 'expired' %}selected{% endif %}>Expired</option>
+            <option value="" {% if not filters.status %}selected{% endif %}>Any status</option>
+          </select>
+        </label>
+        <label>Minimum relevance <output id="score-output">{{ filters.min_score }}</output>
+          <input type="range" name="min_score" min="0" max="100" value="{{ filters.min_score }}" id="score-range">
+        </label>
+        <input type="hidden" name="q" value="{{ filters.q }}">
+        <button class="apply-filter" type="submit">Apply filters</button>
+      </form>
+      <details class="sources-panel">
+        <summary>Source health</summary>
+        {% for state in states %}
+          <div class="source-line"><span class="source-state {{ state.status }}"></span><div><b>{{ state.source_name }}</b><small>{{ state.message }}</small></div></div>
+        {% endfor %}
+      </details>
+    </aside>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-bar">
+        <div><p class="eyebrow">CURATED VACANCIES</p><h2 id="results-title">{{ jobs|length }} opportunities</h2></div>
+        <div class="results-actions">
+          <label class="sort-label">Sort
+            <select id="sort-select" aria-label="Sort jobs">
+              <option value="relevance" {% if filters.sort == 'relevance' %}selected{% endif %}>Most relevant</option>
+              <option value="newest" {% if filters.sort == 'newest' %}selected{% endif %}>Newest</option>
+              <option value="deadline" {% if filters.sort == 'deadline' %}selected{% endif %}>Deadline</option>
+              <option value="company" {% if filters.sort == 'company' %}selected{% endif %}>Company</option>
+              <option value="source" {% if filters.sort == 'source' %}selected{% endif %}>Source</option>
+            </select>
+          </label>
+          <button id="update-btn" class="update-btn" type="button"><span>↻</span> Update jobs</button>
+        </div>
+      </div>
+
+      <div id="update-panel" class="update-panel {% if not run or run.status != 'running' %}hidden{% endif %}" role="status" aria-live="polite">
+        <div><strong id="update-label">Scanning {{ run.current_source if run else '' }}…</strong><span id="update-percent">{{ run.progress if run else 0 }}%</span></div>
+        <div class="progress"><span id="progress-bar" style="width: {{ run.progress if run else 0 }}%"></span></div>
+        <p id="update-counts">The page remains available while sources are checked.</p>
+      </div>
+
+      {% if jobs %}
+        <div class="job-list">
+        {% for job in jobs %}
+          <article class="job-card {% if job.category == 'MEP Electrical' %}featured{% endif %}">
+            <div class="job-head">
+              <div class="company-icon">{{ job.company[:2]|upper }}</div>
+              <div class="job-title-block">
+                <div class="badges">
+                  <span class="badge {% if job.category == 'MEP Electrical' %}mep{% elif job.category == 'Solar / PV' %}solar{% endif %}">{{ job.category }}</span>
+                  {% if job.is_new %}<span class="badge new">New</span>{% endif %}
+                </div>
+                <h3>{{ job.title }}</h3>
+                <p>{{ job.company }}</p>
+              </div>
+              <div class="score" title="Relevance score"><strong>{{ job.relevance_score|round|int }}</strong><span>match</span></div>
+            </div>
+            <div class="job-meta">
+              <span>⌖ {{ job.location }}</span>
+              <span>◷ {% if job.published_at %}{{ job.published_at.strftime('%d %b %Y') }}{% else %}Date unavailable{% endif %}</span>
+              {% if job.salary %}<span>₾ {{ job.salary }}</span>{% endif %}
+              {% if job.deadline %}<span>Deadline {{ job.deadline.strftime('%d %b') }}</span>{% endif %}
+            </div>
+            {% if job.description %}<p class="job-description">{{ job.description[:230] }}{% if job.description|length > 230 %}…{% endif %}</p>{% endif %}
+            <div class="job-foot">
+              <div class="source-links">
+                <span>Found on</span>
+                {% for src in job.sources %}<a href="{{ src.original_url }}" target="_blank" rel="noopener">{{ src.source_name }}</a>{% endfor %}
+              </div>
+              {% if job.primary_source %}<a class="view-btn" href="{{ job.primary_source.original_url }}" target="_blank" rel="noopener">View original <span>↗</span></a>{% endif %}
+            </div>
+          </article>
+        {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state"><span>⚡</span><h3>No matching vacancies yet</h3><p>Try a wider location or date range, lower the relevance score, or update the sources.</p></div>
+      {% endif %}
+    </section>
+  </main>
+
+  <footer><div class="shell"><span>Tbilisi MEP Electrical Jobs</span><p>Public job-board links, ranked for electrical engineering relevance. Always verify details on the original listing.</p></div></footer>
+  <script src="{{ url_for('static', path='/app.js') }}" defer></script>
+</body>
+</html>

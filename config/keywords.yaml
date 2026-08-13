@@ -1,0 +1,86 @@
+categories:
+  MEP Electrical:
+    priority: 100
+    title:
+      "mep": 28
+      "mep electrical": 55
+      "electrical mep": 55
+      "mep engineer": 35
+      "building services electrical": 48
+      "building electrical engineer": 44
+      "electrical bim engineer": 42
+      "revit mep": 38
+      "low voltage engineer": 38
+      "elv engineer": 38
+      "mep ელექტრო": 55
+    description:
+      "mep": 25
+      "საინჟინრო ქსელ": 12
+      "revit mep": 12
+      "electrical load calculations": 12
+      "cable sizing": 10
+      "voltage drop": 10
+      "lighting design": 10
+      "grounding": 8
+      "earthing": 8
+      "lightning protection": 8
+      "single-line diagram": 10
+      "panel schedule": 8
+      "fire alarm": 7
+      "elv": 7
+      "lv distribution": 7
+      "mv distribution": 7
+  Electrical Design:
+    priority: 75
+    title: {"electrical design engineer": 45, "electrical designer": 38, "electrical systems designer": 40, "ელექტრო პროექტირების ინჟინერი": 45, "ელექტრო პროექტირება": 38}
+    description: {"autocad": 8, "revit": 8, "boq": 7, "specifications": 6, "short-circuit": 8}
+  Electrical Project Engineering:
+    priority: 68
+    title: {"electrical project engineer": 43, "ელექტრო პროექტის ინჟინერი": 43}
+    description: {"construction supervision": 8, "project management": 6}
+  Electrical Site Engineering:
+    priority: 66
+    title: {"electrical site engineer": 43, "site electrical engineer": 43, "ელექტრო სამუშაოების ინჟინერი": 42, "ელექტრო სამონტაჟო სამუშაოების ზედამხედველი": 40}
+    description: {"site supervision": 8, "construction supervision": 8}
+  Power Engineering:
+    priority: 55
+    title: {"power engineer": 38, "power systems engineer": 42, "ენერგეტიკოსი": 35, "ენერგეტიკის ინჟინერი": 40, "ენერგომეურნეობის": 34, "ელექტრო ინჟინერი": 28, "ელექტროინჟინერი": 28}
+    description: {"iec standards": 7, "lv": 5, "mv": 6, "high voltage": 7, "მაღალი ძაბვა": 12, "ელექტრომომარაგება": 10, "ენერგომომარაგება": 9}
+  Solar / PV:
+    priority: 38
+    title: {"solar electrical engineer": 38, "photovoltaic engineer": 36, "pv engineer": 34, "solar pv designer": 36, "მზის ელექტრო ინჟინერი": 38, "მზის ენერგია": 28, "ფოტოელექტრული": 30}
+    description: {"solar pv": 8, "photovoltaic": 8, "მზის პანელები": 8}
+  Renewable Energy:
+    priority: 34
+    title: {"renewable energy engineer": 35, "renewable energy": 25, "განახლებადი ენერგია": 30}
+    description: {"renewable energy": 7, "განახლებადი ენერგია": 7}
+  Substation / Grid:
+    priority: 50
+    title: {"substation engineer": 38, "grid engineer": 36, "ქვესადგური": 34}
+    description: {"substation": 8, "electrical grid": 8, "ქვესადგური": 12, "ტრანსფორმატორო ქვესადგურ": 14}
+  Protection and Control:
+    priority: 48
+    title: {"protection engineer": 38, "protection and control": 40, "რელე დაცვა": 35, "ავტომატიკა": 22}
+    description: {"relay protection": 8, "scada": 6}
+  Commissioning:
+    priority: 46
+    title: {"commissioning engineer": 38, "electrical commissioning": 38}
+    description: {"testing and commissioning": 10, "commissioning": 7}
+  Electrical Maintenance:
+    priority: 40
+    title: {"electrical maintenance engineer": 38, "industrial electrical maintenance": 35, "ცვლის ელექტრიკოსი": 28, "ექსპლუატაცია": 25}
+    description: {"preventive maintenance": 7, "industrial power": 7, "დაბალი ძაბვა": 10, "ელექტროგამანაწილებელი": 10, "დამიწების კონტურ": 9, "ელექტროდანადგარ": 8}
+generic:
+  title: {"electrical engineer": 28, "electrical systems engineer": 30, "ელექტრო ინჟინერი": 28, "ელექტროინჟინერი": 28}
+  description: {"electrical": 3, "ელექტრო": 3, "nfpa": 5, "iec": 5}
+exclude:
+  - software engineer
+  - frontend
+  - backend developer
+  - car electrician
+  - auto electrician
+  - appliance repair
+  - call center
+  - sales consultant
+  - გაყიდვების კონსულტანტი
+  - ავტომობილის ელექტრიკოსი
